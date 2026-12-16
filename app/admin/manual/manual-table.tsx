@@ -2,15 +2,30 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { setAttendanceStatus } from "../actions";
+import { clearAttendanceStatus, setAttendanceStatus } from "../actions";
 import type { Panitia, Status } from "@/lib/types";
 
 type Row = Panitia & { status: Status };
 
-const CHOICES: { value: Status; label: string; chip: string }[] = [
-  { value: "hadir", label: "Hadir", chip: "chip-hadir" },
-  { value: "izin", label: "Izin", chip: "chip-izin" },
-  { value: "alfa", label: "Alfa", chip: "chip-alfa" },
+const CHOICES: { value: Status; label: string; chip: string; hover: string }[] = [
+  {
+    value: "hadir",
+    label: "Hadir",
+    chip: "chip-hadir",
+    hover: "hover:bg-hadir-soft hover:text-hadir hover:border-hadir-line",
+  },
+  {
+    value: "izin",
+    label: "Izin",
+    chip: "chip-izin",
+    hover: "hover:bg-izin-soft hover:text-izin hover:border-izin-line",
+  },
+  {
+    value: "alfa",
+    label: "Alfa",
+    chip: "chip-alfa",
+    hover: "hover:bg-alfa-soft hover:text-alfa hover:border-alfa-line",
+  },
 ];
 
 export function ManualTable({ rows, date }: { rows: Row[]; date: string }) {
@@ -28,18 +43,22 @@ export function ManualTable({ rows, date }: { rows: Row[]; date: string }) {
       r.prodi.toLowerCase().includes(q),
   );
 
-  function setStatus(memberId: string, status: Status) {
+  function toggleStatus(memberId: string, currentStatus: Status | null, nextStatus: Status) {
     setError(null);
     startTransition(async () => {
       try {
         const formData = new FormData();
         formData.set("panitiaId", memberId);
-        formData.set("status", status);
         formData.set("date", date);
-        await setAttendanceStatus(formData);
+        if (currentStatus === nextStatus) {
+          await clearAttendanceStatus(formData);
+        } else {
+          formData.set("status", nextStatus);
+          await setAttendanceStatus(formData);
+        }
         router.refresh();
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Could not update attendance.");
+        setError(e instanceof Error ? e.message : "Gagal memperbarui presensi.");
       }
     });
   }
@@ -96,11 +115,12 @@ export function ManualTable({ rows, date }: { rows: Row[]; date: string }) {
                             type="button"
                             disabled={pending}
                             aria-pressed={active}
-                            onClick={() => setStatus(member.id, choice.value)}
-                            className={`btn h-7 px-2.5 text-[0.75rem] ${
+                            onClick={() => toggleStatus(member.id, member.status, choice.value)}
+                            title={active ? `Klik lagi untuk membatalkan ${choice.label}` : undefined}
+                            className={`btn h-7 px-2.5 text-[0.75rem] transition-all duration-150 ${
                               active
                                 ? `${choice.chip} border`
-                                : "btn-quiet border border-transparent"
+                                : `btn-quiet border border-transparent ${choice.hover}`
                             }`}
                           >
                             {choice.label}

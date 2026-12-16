@@ -30,26 +30,23 @@ export default async function DashboardPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-balance text-[1.75rem] font-semibold tracking-tight text-ink">
-            Today&apos;s attendance
+            Presensi Hari Ini
           </h1>
           <p className="mt-1 text-[0.875rem] text-ink-muted">{formatDate(date)}</p>
         </div>
-        <p className="text-[0.8125rem] text-ink-faint">
-          {summary.hadir} of {summary.total} present
-        </p>
       </header>
 
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
         <Metric label="Hadir" value={summary.hadir} tone="hadir" total={summary.total} />
         <Metric label="Izin" value={summary.izin} tone="izin" total={summary.total} />
         <Metric label="Alfa" value={summary.alfa} tone="alfa" total={summary.total} />
-        <Metric label="Not checked in" value={summary.belum} tone="none" total={summary.total} />
+        <Metric label="Belum Presensi" value={summary.belum} tone="none" total={summary.total} />
       </dl>
 
       <section>
         <div className="mb-3">
           <h2 className="text-balance text-[1.0625rem] font-semibold tracking-tight text-ink">
-            Not yet checked in
+            Belum Melakukan Presensi
           </h2>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CustomSelect } from "@/app/components/custom-select";
 import type { Panitia, Status } from "@/lib/types";
 
 type Pending = Panitia & { status: Status | null };
@@ -36,36 +37,35 @@ export function PendingList({
   if (members.length === 0) {
     return (
       <p className="panel px-5 py-8 text-center text-[0.875rem] text-ink-muted">
-        Everyone is accounted for.
+        Semua panitia sudah tercatat hadir.
       </p>
     );
   }
 
+  const divisionOptions = [
+    { value: "", label: `Semua divisi (${members.length})` },
+    ...divisions.map((d) => ({
+      value: d,
+      label: `${d} (${members.filter((m) => m.divisi === d).length})`,
+    })),
+  ];
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <select
-          className="field w-auto max-w-64"
-          aria-label="Filter by division"
+        <CustomSelect
+          className="w-56 sm:w-64"
+          ariaLabel="Filter berdasarkan divisi"
           value={division}
-          onChange={(e) => setDivision(e.target.value)}
-        >
-          <option value="">All divisions ({members.length})</option>
-          {divisions.map((d) => (
-            <option key={d} value={d}>
-              {d} ({members.filter((m) => m.divisi === d).length})
-            </option>
-          ))}
-        </select>
+          onChange={setDivision}
+          options={divisionOptions}
+        />
 
-        <p className="text-[0.8125rem] text-ink-faint">
-          {visible.length} of {total}
-        </p>
       </div>
 
       {visible.length === 0 ? (
         <p className="panel px-5 py-8 text-center text-[0.875rem] text-ink-muted">
-          No members from this division still need to check in.
+          Tidak ada panitia dari divisi ini yang belum presensi.
         </p>
       ) : (
         <ul className="panel divide-y divide-line overflow-hidden">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CustomSelect } from "@/app/components/custom-select";
 import {
   createPanitia,
   deletePanitia,
@@ -94,26 +95,23 @@ export function PanitiaTable({
         <input
           className="field max-w-64 flex-1"
           type="search"
-          placeholder="Search name, division…"
-          aria-label="Search committee"
+          placeholder="Cari nama, divisi…"
+          aria-label="Cari panitia"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select
-          className="field w-auto max-w-56"
-          aria-label="Filter by division"
+        <CustomSelect
+          className="w-48 sm:w-56"
+          ariaLabel="Filter berdasarkan divisi"
           value={division}
-          onChange={(e) => setDivision(e.target.value)}
-        >
-          <option value="">All divisions</option>
-          {divisions.map((d) => (
-            <option key={d} value={d}>
-              {d}
-            </option>
-          ))}
-        </select>
+          onChange={setDivision}
+          options={[
+            { value: "", label: "Semua divisi" },
+            ...divisions.map((d) => ({ value: d, label: d })),
+          ]}
+        />
         <button className="btn btn-primary ml-auto" type="button" onClick={startCreate}>
-          Add member
+          Tambah panitia
         </button>
       </div>
 

@@ -39,7 +39,7 @@ export default async function AdminLayout({
               Presensi Panitia
             </p>
             <p className="mt-0.5 hidden text-[0.75rem] text-ink-faint lg:block">
-              Event day control panel
+              Panel kontrol hari acara
             </p>
           </div>
           <div className="lg:hidden">
@@ -56,8 +56,14 @@ export default async function AdminLayout({
         </div>
       </aside>
 
-      <main className="flex-1 px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
-        <div className="mx-auto w-full max-w-6xl">{children}</div>
+      <main className="relative flex-1 overflow-x-hidden px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+        <img
+          src="/motif/motif1.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none fixed right-0 bottom-0 h-80 w-80 select-none object-contain opacity-[0.04]"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-6xl">{children}</div>
       </main>
     </div>
   );

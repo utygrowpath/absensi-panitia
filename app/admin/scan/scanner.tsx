@@ -13,10 +13,10 @@ type Result =
   | { tone: "error"; title: string; detail: string };
 
 const OUTCOME_TEXT = {
-  marked: { tone: "ok", title: "Checked in" },
-  already: { tone: "warn", title: "Already checked in" },
-  corrected: { tone: "ok", title: "Status corrected" },
-  unknown: { tone: "error", title: "QR not recognised" },
+  marked: { tone: "ok", title: "Berhasil presensi" },
+  already: { tone: "warn", title: "Sudah presensi sebelumnya" },
+  corrected: { tone: "ok", title: "Status diperbarui" },
+  unknown: { tone: "error", title: "QR tidak dikenali" },
 } as const;
 
 export function Scanner() {
@@ -34,18 +34,18 @@ export function Scanner() {
       const meta = OUTCOME_TEXT[outcome.kind];
       const detail =
         outcome.kind === "unknown"
-          ? "This code is not in the committee list."
+          ? "Kode ini tidak terdaftar di daftar panitia."
           : outcome.kind === "already"
-            ? `${outcome.nama} · ${outcome.divisi} · first scan at ${formatClock(outcome.at)}`
+            ? `${outcome.nama} · ${outcome.divisi} · presensi pertama pukul ${formatClock(outcome.at)}`
             : outcome.kind === "corrected"
-              ? `${outcome.nama} · ${outcome.divisi} · was ${outcome.from}`
+              ? `${outcome.nama} · ${outcome.divisi} · sebelumnya ${outcome.from}`
               : `${outcome.nama} · ${outcome.divisi}`;
       setResult({ tone: meta.tone, title: meta.title, detail });
     } catch (e) {
       setResult({
         tone: "error",
-        title: "Scan failed",
-        detail: e instanceof Error ? e.message : "Please try again.",
+        title: "Pemindaian gagal",
+        detail: e instanceof Error ? e.message : "Silakan coba lagi.",
       });
     } finally {
       setBusy(false);
@@ -66,17 +66,45 @@ export function Scanner() {
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="panel min-h-64 overflow-hidden">
+        <div className="panel relative min-h-64 overflow-hidden">
           <QrScanner onToken={handleToken} disabled={busy} />
+          {busy && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-surface/80 backdrop-blur-xs transition-opacity duration-200"
+            >
+              <span className="h-9 w-9 animate-spin rounded-full border-3 border-line-strong border-t-navy" />
+              <p className="text-[0.875rem] font-medium text-ink">
+                Memproses presensi…
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-5">
           <section className="flex flex-col gap-3">
             <h2 className="text-[1rem] font-semibold tracking-tight text-ink">
-              Result
+              Hasil
             </h2>
 
-            {result ? (
+            {busy ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex items-center gap-3 rounded-xl border border-line bg-ivory px-4 py-4"
+              >
+                <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-line-strong border-t-navy" />
+                <div>
+                  <p className="text-[0.875rem] font-semibold text-navy">
+                    Memverifikasi kode QR…
+                  </p>
+                  <p className="mt-0.5 text-[0.75rem] text-ink-muted">
+                    Mohon tunggu sebentar.
+                  </p>
+                </div>
+              </div>
+            ) : result ? (
               <div
                 role="status"
                 aria-live="polite"
@@ -105,14 +133,14 @@ export function Scanner() {
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-[0.8125rem] leading-relaxed text-ink-faint">
-                Point the camera at a committee QR code.
+                Arahkan kamera ke kode QR panitia.
               </p>
             )}
           </section>
 
           <form onSubmit={submitManual} className="flex flex-col gap-2">
             <label className="label" htmlFor="manual-token">
-              Or type the code
+              Atau ketik kode
             </label>
             <input
               className="field font-mono text-[0.8125rem]"

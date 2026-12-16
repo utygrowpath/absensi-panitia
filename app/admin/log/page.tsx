@@ -78,10 +78,10 @@ export default async function LogPage({
           <table className="w-full min-w-[36rem] border-collapse">
             <thead>
               <tr>
-                <th className="th">Name</th>
-                <th className="th">Division</th>
-                <th className="th">Date</th>
-                <th className="th">Time</th>
+                <th className="th">Nama</th>
+                <th className="th">Divisi</th>
+                <th className="th">Tanggal</th>
+                <th className="th">Waktu</th>
                 <th className="th">Status</th>
               </tr>
             </thead>
@@ -92,7 +92,7 @@ export default async function LogPage({
                   <td className="td text-ink-muted">{row.panitia?.divisi ?? "—"}</td>
                   <td className="td text-ink-muted">{formatDate(row.attendance_date)}</td>
                   <td className="td font-mono text-[0.75rem] text-ink">
-                    {row.status === "hadir" ? formatTime(row.checked_in_at) : "—"}
+                    {formatTime(row.checked_in_at ?? row.updated_at)}
                   </td>
                   <td className="td">
                     <span
