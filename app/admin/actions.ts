@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { markHadir, setStatus } from "@/lib/attendance";
 import { requireAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
+import { todayInJakarta } from "@/lib/time";
 import type { Status } from "@/lib/types";
 
 function revalidateAdmin() {
@@ -55,6 +56,25 @@ export async function setAttendanceStatus(formData: FormData) {
   const date = formData.get("date") ? parseDate(formData.get("date")) : undefined;
 
   await setStatus(panitiaId, status, date);
+  revalidateAdmin();
+}
+
+/** Clear one member's attendance status for a given day (cancel). */
+export async function clearAttendanceStatus(formData: FormData) {
+  await requireAdmin();
+
+  const panitiaId = requireText(formData.get("panitiaId"), "Member id", 64);
+  const date = formData.get("date")
+    ? parseDate(formData.get("date"))
+    : todayInJakarta();
+
+  const { error } = await supabaseAdmin()
+    .from("attendance")
+    .delete()
+    .eq("panitia_id", panitiaId)
+    .eq("attendance_date", date);
+
+  if (error) fail(`Gagal membatalkan presensi: ${error.message}`);
   revalidateAdmin();
 }
 

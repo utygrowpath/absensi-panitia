@@ -98,7 +98,7 @@ export async function setStatus(
       .from("attendance")
       .update({
         status,
-        checked_in_at: status === "hadir" ? now : null,
+        checked_in_at: now,
         updated_at: now,
       })
       .eq("id", existing.id);
@@ -110,7 +110,7 @@ export async function setStatus(
     panitia_id: panitiaId,
     attendance_date: attendanceDate,
     status,
-    checked_in_at: status === "hadir" ? now : null,
+    checked_in_at: now,
     updated_at: now,
   });
   if (error) throw error;

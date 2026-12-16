@@ -12,6 +12,7 @@
 @theme {
   --color-surface: var(--season-ground);
   --color-surface-muted: #fbf3e6;
+  --color-ivory: #fffdf8;
   /* Chrome layer for the sidebar: warmer and a shade deeper than the page so
      the work surface reads as the place content lives. */
   --color-chrome: #f6ebd8;
@@ -20,8 +21,15 @@
      better against the cream ground. */
   --color-ink-muted: #55504a;
   --color-ink-faint: #757069;
-  --color-line: #e9dfcd;
+  --color-line: #eadbbd;
   --color-line-strong: #d9c9ad;
+
+  /* Vistara Navakarya brand & accent tokens */
+  --color-navy: #2b4869;
+  --color-navy-hover: #2b527d;
+  --color-maroon: #8d493a;
+  --color-maroon-dark: #6e3529;
+  --color-amber: #d98a1c;
 
   --color-hadir: #166534;
   --color-hadir-soft: #f0fdf4;
@@ -124,12 +132,12 @@
   }
 
   .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-surface);
+    background: var(--color-navy);
+    color: #ffffff;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: #43423c;
+    background: var(--color-navy-hover);
   }
 
   .btn-outline {
@@ -195,8 +203,8 @@
 
   .field:focus {
     outline: none;
-    border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgb(48 48 47 / 0.08);
+    border-color: var(--color-amber);
+    box-shadow: 0 0 0 3px rgb(217 138 28 / 0.14);
   }
 
   .field:disabled {
@@ -222,9 +230,9 @@
   }
 
   .panel {
-    background: var(--color-surface);
+    background: var(--color-ivory);
     border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border-radius: 1rem;
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.04),
       0 12px 32px -20px rgb(0 0 0 / 0.25);

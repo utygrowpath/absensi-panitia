@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { logout } from "../login/actions";
 
 const LINKS = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/panitia", label: "Committee" },
-  { href: "/admin/log", label: "Attendance log" },
-  { href: "/admin/manual", label: "Manual check-in" },
-  { href: "/admin/scan", label: "Scan QR" },
-  { href: "/admin/qr", label: "QR codes" },
+  { href: "/admin", label: "Dasbor" },
+  { href: "/admin/panitia", label: "Panitia" },
+  { href: "/admin/log", label: "Riwayat Presensi" },
+  { href: "/admin/manual", label: "Presensi Manual" },
+  { href: "/admin/scan", label: "Pindai QR" },
+  { href: "/admin/qr", label: "Kode QR" },
 ];
 
 export function AdminNav() {
@@ -34,8 +34,8 @@ export function AdminNav() {
 export function SignOut() {
   return (
     <form action={logout}>
-      <button className="btn btn-quiet w-full justify-start" type="submit">
-        Sign out
+      <button className="btn btn-danger w-full justify-start" type="submit">
+        Keluar
       </button>
     </form>
   );

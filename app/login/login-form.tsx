@@ -10,7 +10,7 @@ export function LoginForm() {
     <form action={action} className="flex flex-col gap-4" noValidate>
       <div>
         <label className="label" htmlFor="username">
-          Username
+          Nama pengguna
         </label>
         <input
           className="field"
@@ -26,7 +26,7 @@ export function LoginForm() {
 
       <div>
         <label className="label" htmlFor="password">
-          Password
+          Kata sandi
         </label>
         <input
           className="field"
@@ -50,7 +50,7 @@ export function LoginForm() {
       ) : null}
 
       <button className="btn btn-primary btn-lg mt-1" type="submit" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
+        {pending ? "Sedang masuk…" : "Masuk"}
       </button>
     </form>
   );

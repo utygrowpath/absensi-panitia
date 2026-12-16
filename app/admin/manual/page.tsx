@@ -45,10 +45,6 @@ export default async function ManualPage({
           </h1>
           <p className="mt-1 text-[0.875rem] text-ink-muted">{formatDate(date)}</p>
         </div>
-        <p className="text-[0.8125rem] text-ink-faint">
-          {summary.hadir} hadir · {summary.izin} izin · {summary.alfa} alfa ·{" "}
-          {summary.belum} belum
-        </p>
       </header>
 
       <ManualTable rows={rows} date={date} />
