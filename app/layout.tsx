@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Presensi Panitia",
   description: "Sistem presensi panitia dengan pemindaian QR.",
+  icons: {
+    icon: "/motif/gowpaths4.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

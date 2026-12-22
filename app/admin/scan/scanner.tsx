@@ -64,9 +64,9 @@ export function Scanner() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="panel relative min-h-64 overflow-hidden">
+    <div className="flex flex-col gap-4 sm:gap-6">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
+        <div className="panel relative min-h-64 min-w-0 overflow-hidden sm:min-h-72">
           <QrScanner onToken={handleToken} disabled={busy} />
           {busy && (
             <div
@@ -82,7 +82,7 @@ export function Scanner() {
           )}
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
           <section className="flex flex-col gap-3">
             <h2 className="text-[1rem] font-semibold tracking-tight text-ink">
               Hasil
@@ -132,7 +132,7 @@ export function Scanner() {
                 </p>
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-line-strong px-4 py-6 text-center text-[0.8125rem] leading-relaxed text-ink-faint">
+              <p className="rounded-xl border border-dashed border-line-strong px-4 py-4 text-center text-[0.8125rem] leading-relaxed text-ink-faint sm:py-6">
                 Arahkan kamera ke kode QR panitia.
               </p>
             )}
@@ -147,11 +147,13 @@ export function Scanner() {
               id="manual-token"
               value={manual}
               onChange={(e) => setManual(e.target.value)}
-              placeholder="paste QR content"
+              placeholder="Tempel isi kode QR"
               autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
             />
-            <button className="btn btn-outline" type="submit" disabled={busy || !manual.trim()}>
-              Check in
+            <button className="btn btn-outline h-11 w-full sm:w-auto" type="submit" disabled={busy || !manual.trim()}>
+              Catat presensi
             </button>
           </form>
         </div>

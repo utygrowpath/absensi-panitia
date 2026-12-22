@@ -91,6 +91,11 @@ export function PanitiaTable({
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex justify-start">
+        <button className="btn btn-primary h-11 px-4" type="button" onClick={startCreate}>
+          Tambah panitia
+        </button>
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         <input
           className="field max-w-64 flex-1"
@@ -110,9 +115,6 @@ export function PanitiaTable({
             ...divisions.map((d) => ({ value: d, label: d })),
           ]}
         />
-        <button className="btn btn-primary ml-auto" type="button" onClick={startCreate}>
-          Tambah panitia
-        </button>
       </div>
 
       {error ? (
