@@ -38,7 +38,7 @@ function boxRow(row: Row): void {
  */
 export async function buildQrWorkbook(members: Panitia[]) {
   const workbook = new Workbook();
-  const sheet = workbook.addWorksheet("QR codes");
+  const sheet = workbook.addWorksheet("Kode QR");
 
   sheet.columns = [
     { header: "No", key: "no", width: 6 },

@@ -344,7 +344,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
     timerRef.current = window.setTimeout(() => {
       if (scannerRef.current !== scanner || isStale()) return;
       if (!scanner.isScanning) {
-        setError("Camera did not start. Tap Try again to relaunch it.");
+        setError("Kamera tidak dapat dimulai. Tekan Coba lagi untuk menjalankannya kembali.");
         setZoom(null);
         setTorchOn(null);
         zoomCapRef.current = null;
@@ -406,7 +406,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
 
         {starting && !error ? (
           <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-[0.8125rem] text-surface">
-            Starting camera…
+            Menyiapkan kamera…
           </p>
         ) : null}
 
@@ -424,7 +424,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
                 void startCamera();
               }}
             >
-              Try again
+              Coba lagi
             </button>
           </div>
         ) : null}
@@ -475,7 +475,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
               <button
                 type="button"
                 className="cam-fab"
-                aria-label={torchOn ? "Turn flash off" : "Turn flash on"}
+                aria-label={torchOn ? "Matikan lampu kilat" : "Nyalakan lampu kilat"}
                 aria-pressed={torchOn}
                 disabled={disabled}
                 onClick={toggleTorch}
@@ -494,7 +494,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
                   </span>
                   <input
                     id="qr-zoom"
-                    aria-label="Zoom"
+                    aria-label="Perbesar tampilan kamera"
                     type="range"
                     className="zoom-ruler w-full"
                     min={zoom.range.min}
@@ -512,7 +512,7 @@ export default function QrScanner({ onToken, disabled }: Props) {
               <button
                 type="button"
                 className="cam-fab"
-                aria-label="Switch camera"
+                aria-label="Ganti kamera"
                 disabled={disabled}
                 onClick={cycleCamera}
               >

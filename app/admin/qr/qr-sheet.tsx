@@ -17,18 +17,18 @@ export function QrSheet({ members }: { members: Panitia[] }) {
       <div className="no-print flex flex-wrap items-center gap-3">
         <select
           className="field w-auto max-w-64"
-          aria-label="Filter by division"
+          aria-label="Filter berdasarkan divisi"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
-          <option value="">All divisions ({members.length})</option>
+          <option value="">Semua divisi ({members.length})</option>
           {divisions.map((d) => (
             <option key={d} value={d}>
               {d} ({members.filter((m) => m.divisi === d).length})
             </option>
           ))}
         </select>
-        <p className="text-[0.8125rem] text-ink-faint">{visible.length} codes</p>
+        <p className="text-[0.8125rem] text-ink-faint">{visible.length} kode QR</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
