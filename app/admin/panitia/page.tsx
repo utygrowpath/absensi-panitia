@@ -26,7 +26,7 @@ export default async function PanitiaPage() {
           Committee
         </h1>
         <p className="mt-1 text-[0.875rem] text-ink-muted">
-          {members.length} members across {divisions.length} divisions.
+          {members.length} member dari {divisions.length} divisi.
         </p>
       </header>
 

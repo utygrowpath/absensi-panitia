@@ -8,10 +8,10 @@ export default function ScanPage() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-[1.75rem] font-semibold tracking-tight text-ink">
-          Scan QR
+          Pindai QR
         </h1>
         <p className="mt-1 text-[0.875rem] text-ink-muted">
-          Point the camera at an ID-card QR to mark the member present.
+          Arahkan kamera ke kode QR pada kartu panitia untuk mencatat presensi.
         </p>
       </header>
 
