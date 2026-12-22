@@ -8,7 +8,7 @@ export const instant = false;
 
 type LogRow = {
   attendance_date: string;
-  status: Status;
+  status: Status | null;
   checked_in_at: string | null;
   updated_at: string;
   panitia: { nama: string; divisi: string } | null;
@@ -21,14 +21,47 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 async function loadLog(date?: string, division?: string): Promise<LogRow[]> {
+  if (date) {
+    let membersQuery = supabaseAdmin()
+      .from("panitia")
+      .select("id, nama, divisi")
+      .order("divisi")
+      .order("nama");
+
+    if (division) membersQuery = membersQuery.eq("divisi", division);
+
+    const [{ data: members, error: membersError }, { data: attendance, error: attendanceError }] =
+      await Promise.all([
+        membersQuery,
+        supabaseAdmin()
+          .from("attendance")
+          .select("panitia_id, status, checked_in_at, updated_at")
+          .eq("attendance_date", date),
+      ]);
+
+    if (membersError) throw new Error(`Could not load committee: ${membersError.message}`);
+    if (attendanceError) throw new Error(`Could not load attendance: ${attendanceError.message}`);
+
+    const attendanceByMember = new Map((attendance ?? []).map((row) => [row.panitia_id, row]));
+    return (members ?? []).map((member) => {
+      const record = attendanceByMember.get(member.id);
+      return {
+        attendance_date: date,
+        status: record?.status ?? null,
+        checked_in_at: record?.checked_in_at ?? null,
+        updated_at: record?.updated_at ?? "",
+        panitia: { nama: member.nama, divisi: member.divisi },
+      };
+    });
+  }
+
   let query = supabaseAdmin()
     .from("attendance")
     .select("attendance_date, status, checked_in_at, updated_at, panitia(nama, divisi)")
     .order("attendance_date", { ascending: false })
     .order("checked_in_at", { ascending: false, nullsFirst: false });
 
-  if (date) query = query.eq("attendance_date", date);
-  if (division) query = query.eq("panitia.divisi", division);
+  if (division) query = query.eq("panitia.divisi", division).not("panitia", "is", null);
 
   const { data, error } = await query;
   if (error) throw new Error(`Could not load log: ${error.message}`);
@@ -59,12 +92,8 @@ export default async function LogPage({
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-[1.75rem] font-semibold tracking-tight text-ink">
-          Attendance log
+          Riwayat Presensi
         </h1>
-        <p className="mt-1 text-[0.875rem] text-ink-muted">
-          {rows.length} record{rows.length === 1 ? "" : "s"}
-          {date ? ` on ${formatDate(date)}` : ""}.
-        </p>
       </header>
 
       <LogFilters divisions={divisions} />
@@ -96,15 +125,16 @@ export default async function LogPage({
                   </td>
                   <td className="td">
                     <span
-                      className={`chip ${
-                        row.status === "hadir"
+                      className={`chip ${row.status === "hadir"
                           ? "chip-hadir"
                           : row.status === "izin"
                             ? "chip-izin"
-                            : "chip-alfa"
-                      }`}
+                            : row.status === "alfa"
+                              ? "chip-alfa"
+                              : "border border-line-strong bg-surface-muted text-ink-muted"
+                        }`}
                     >
-                      {STATUS_LABEL[row.status]}
+                      {row.status ? STATUS_LABEL[row.status] : "Belum presensi"}
                     </span>
                   </td>
                 </tr>
